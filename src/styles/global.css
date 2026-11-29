@@ -8,6 +8,7 @@
   /* Typography */
   --sans: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   --serif: 'Besley Variable', Besley, Baskerville, Georgia, 'Times New Roman', Times, serif;
+  --hand: 'Nothing You Could Do', 'Bradley Hand', cursive;
   --mono: 'SF Mono', SFMono-Regular, monospace;
 
   --font-size-s: 0.8125rem;

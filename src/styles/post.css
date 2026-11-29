@@ -617,3 +617,68 @@ html.dark .prose img {
 .prose iframe[src*='spotify.com'] {
   aspect-ratio: auto;
 }
+
+/* Margin note: bracket beside a block with a handwritten label in the margin.
+   Markdown: :::note[fair warning] … ::: (see src/plugins/remark-margin-note.mjs) */
+.prose .margin-note {
+  margin: 1.75em 0;
+}
+
+.prose .margin-note-body {
+  position: relative;
+}
+
+.prose .margin-note-body > :first-child {
+  margin-top: 0;
+}
+
+.prose .margin-note-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* The "]" bracket */
+.prose .margin-note-body::after {
+  content: '';
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  left: calc(100% + 1.25rem);
+  width: 0.4rem;
+  border: 1px solid var(--text-primary);
+  border-left: none;
+  border-radius: 0 1px 1px 0;
+  opacity: 0.7;
+}
+
+.prose .margin-note-label {
+  position: absolute;
+  left: calc(100% + 2.75rem);
+  top: 50%;
+  transform: translateY(-50%) rotate(-3deg);
+  font-family: var(--hand);
+  font-size: 1.375rem !important;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--text-primary);
+  opacity: 0.7;
+}
+
+.prose .margin-note {
+  position: relative;
+}
+
+/* Not enough room in the margin: drop the bracket and put the label under the text */
+@media (max-width: 1200px) {
+  .prose .margin-note-body::after {
+    display: none;
+  }
+
+  .prose .margin-note-label {
+    position: static;
+    display: block;
+    margin-top: 0.5rem;
+    text-align: right;
+    transform: rotate(-2deg);
+    white-space: normal;
+  }
+}

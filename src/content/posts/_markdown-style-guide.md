@@ -72,6 +72,21 @@ const Button = ({ text, onClick }) => {
 }
 ```
 
+## Margin Note
+
+A bracket beside a block of text with a short handwritten label in the right margin.
+On narrow screens the bracket is hidden and the label moves under the text.
+
+```markdown
+:::note[fair warning]
+It still may not nail it in one shot. Most demos still take a few rounds of feedback.
+:::
+```
+
+:::note[fair warning]
+It still may not nail it in one shot. Most demos still take a few rounds of feedback.
+:::
+
 ## Other Elements — sub, sup, abbr, kbd, mark
 
 H<sub>2</sub>O

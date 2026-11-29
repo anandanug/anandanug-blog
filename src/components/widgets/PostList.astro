@@ -8,20 +8,7 @@ const {
   emptyText = 'No posts yet.'
 } = Astro.props as PostListProps
 
-const MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec'
-]
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 type Post = PostListProps['posts'][number]
 type MonthGroup = { month: number; posts: Post[] }
@@ -85,7 +72,9 @@ const pad = (n: number) => String(n).padStart(2, '0')
   moreHref && (
     <a href={moreHref} class="more-link" id="all-posts-link">
       <span class="more-label">{moreLabel}</span>
-      <span class="arrow" aria-hidden="true">→</span>
+      <span class="arrow" aria-hidden="true">
+        →
+      </span>
     </a>
   )
 }
@@ -158,6 +147,21 @@ const pad = (n: number) => String(n).padStart(2, '0')
     text-overflow: ellipsis;
   }
 
+  @media (max-width: 480px) {
+    .post-item {
+      height: auto;
+      min-height: 2.5rem;
+      padding: 0.5rem 0;
+      align-items: baseline;
+    }
+
+    .title {
+      white-space: normal;
+      overflow: visible;
+      line-height: 1.5;
+    }
+  }
+
   .day {
     font-size: var(--font-size-s);
     color: var(--text-tertiary);
@@ -219,7 +223,9 @@ const pad = (n: number) => String(n).padStart(2, '0')
   .arrow {
     display: inline-block;
     color: var(--text-secondary);
-    transition: transform 0.2s ease-out, color 0.15s ease-out;
+    transition:
+      transform 0.2s ease-out,
+      color 0.15s ease-out;
   }
 
   .more-link:hover .more-label,

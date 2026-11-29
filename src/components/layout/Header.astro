@@ -55,4 +55,22 @@ import ThemeToggle from '@/components/ui/ThemeToggle.astro'
       font-size: 0.85rem;
     }
   }
+  @media (max-width: 480px) {
+    nav {
+      flex-wrap: wrap;
+      row-gap: 0.75rem;
+    }
+    .site-title {
+      white-space: nowrap;
+    }
+    .nav-menu {
+      order: 3;
+      flex-basis: 100%;
+      justify-content: flex-start;
+      gap: 1.25rem;
+    }
+    .nav-link {
+      white-space: nowrap;
+    }
+  }
 </style>

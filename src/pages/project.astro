@@ -3,19 +3,28 @@ import IndexLayout from '@/layouts/IndexLayout.astro'
 import { themeConfig } from '@/config'
 ---
 
-<IndexLayout title={`Project · ${themeConfig.site.title}`} description={themeConfig.site.description}>
-  <div class="project-content">
-    <h1>Projects</h1>
+<IndexLayout
+  title={`Project · ${themeConfig.site.title}`}
+  description={themeConfig.site.description}
+>
+  <h1 class="project-title">Projects</h1>
+  <div class="project-content prose">
     <p>My projects will be listed here. Check back soon for updates!</p>
   </div>
 </IndexLayout>
 
 <style>
+  .project-title {
+    margin: 1.5rem 0 2.5rem;
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-bold);
+  }
+
   .project-content {
     max-width: 100%;
   }
-  .project-content h1 {
-    margin-bottom: 1rem;
+
+  .project-content > :first-child {
+    margin-top: 0;
   }
 </style>
-

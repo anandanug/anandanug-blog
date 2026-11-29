@@ -1,0 +1,164 @@
+---
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import { themeConfig } from '@/config'
+import { getSortedFilteredPosts } from '@/utils/draft'
+
+const posts = await getSortedFilteredPosts()
+
+type Post = (typeof posts)[number]
+const UNCATEGORIZED = 'Uncategorized'
+
+// Group posts by category (tag). A post with several tags appears under each one.
+const groups = new Map<string, Post[]>()
+for (const post of posts) {
+  const { tags = [], labels = [], label } = post.data
+  const categories = Array.from(new Set([...tags, ...labels, ...(label ? [label] : [])]))
+  for (const category of categories.length ? categories : [UNCATEGORIZED]) {
+    groups.set(category, [...(groups.get(category) ?? []), post])
+  }
+}
+
+// Biggest categories first, then alphabetical; "Uncategorized" always last
+const categories = [...groups.entries()].sort(([a, pa], [b, pb]) => {
+  if (a === UNCATEGORIZED) return 1
+  if (b === UNCATEGORIZED) return -1
+  return pb.length - pa.length || a.localeCompare(b)
+})
+
+const formatDate = (date: Date) =>
+  `${date.getDate()} ${date.toLocaleDateString('en-US', { month: 'short' })} ${date.getFullYear()}`
+---
+
+<IndexLayout
+  title={`All Articles · ${themeConfig.site.title}`}
+  description={`All articles from ${themeConfig.site.title}, by category`}
+>
+  <header class="articles-header">
+    <h1>All Articles</h1>
+    <p class="count">{posts.length} {posts.length === 1 ? 'article' : 'articles'}</p>
+  </header>
+
+  <div class="categories">
+    {
+      categories.map(([category, items]) => (
+        <section class="category" aria-label={category}>
+          <h2 class="category-name">{category}</h2>
+          <ul>
+            {items.map((post) => (
+              <li>
+                <a href={`/${post.id}/`} class="post-item">
+                  <span class="title">{post.data.title}</span>
+                  <time class="date" datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    {posts.length === 0 && <p class="empty">No articles yet.</p>}
+  </div>
+</IndexLayout>
+
+<style>
+  .articles-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  .articles-header h1 {
+    margin: 0;
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .count {
+    margin: 0;
+    font-size: var(--font-size-s);
+    color: var(--text-tertiary);
+  }
+
+  .categories {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .category-name {
+    margin: 0 0 0.25rem 0;
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-regular);
+    color: var(--text-secondary);
+    letter-spacing: var(--spacing-m);
+  }
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+  }
+
+  .post-item {
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: opacity 0.15s ease-out;
+  }
+
+  .title {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .date {
+    flex-shrink: 0;
+    font-size: var(--font-size-s);
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.15s ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .categories:hover .post-item {
+      opacity: 0.4;
+    }
+
+    .categories:hover .post-item:hover {
+      opacity: 1;
+    }
+
+    .categories:hover .post-item:hover .date {
+      color: var(--text-secondary);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .post-item {
+      padding: 0.5rem 0;
+      align-items: baseline;
+    }
+
+    .title {
+      white-space: normal;
+      overflow: visible;
+      line-height: 1.5;
+    }
+  }
+
+  .empty {
+    margin: 0;
+    font-size: var(--font-size-s);
+    color: var(--text-secondary);
+  }
+</style>

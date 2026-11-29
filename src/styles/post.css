@@ -37,6 +37,23 @@
   margin: 3.75em 0 1.75em 0;
 }
 
+/* Section headings in the article: text followed by a thin rule */
+.prose .content h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.prose .content h2::after {
+  content: '';
+  flex: 1 1 2rem;
+  height: 1px;
+  /* Sit on the middle of the first line, even when the heading wraps */
+  align-self: flex-start;
+  margin-top: calc(0.875em - 0.5px);
+  background-color: var(--border);
+}
+
 /* Bold text */
 .prose strong,
 .prose b {

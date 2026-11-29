@@ -35,24 +35,24 @@ import { themeConfig } from '@/config'
         return
       }
 
-      // Calculate available margin space for positioning
+      // Sidebar column pinned near the left edge of the window, well clear of the text.
+      // Keep these numbers in sync with TableOfContents.astro so both line up.
+      const LEFT_GUTTER = 48
+      const MIN_GUTTER = 16
+      const SIDEBAR_WIDTH = toc ? 13 * 16 : 8 * 16
+      const GAP_TO_CONTENT = 64
+
       const pageWidth = window.innerWidth
       const contentWidthValue = parseFloat(contentWidth)
       // Apply the same minimum width logic as in BaseLayout
       const widthValue = Math.min(contentWidthValue, 50)
-      const shouldUseCustomWidth = widthValue > 25
-      const finalWidthValue = shouldUseCustomWidth ? widthValue : 25
+      const finalWidthValue = widthValue > 25 ? widthValue : 25
       const margin = (pageWidth - finalWidthValue * 16) / 2
-      const baseMinSpace = 11 * 16 // Base minimum space needed
-      // If toc is enabled, need additional 2.5rem (40px) space
-      const minSpace = toc ? baseMinSpace + 52 : baseMinSpace + 12
+      const leftPosition = Math.min(LEFT_GUTTER, margin - SIDEBAR_WIDTH - GAP_TO_CONTENT)
 
       // Position button fixed on the left if there's enough space
-      if (margin >= minSpace) {
+      if (leftPosition >= MIN_GUTTER) {
         button.classList.add('fixed-position')
-        const basePosition = margin - baseMinSpace
-        // If toc is enabled, move 2.5rem (40px) further left
-        const leftPosition = toc ? basePosition - 40 : basePosition
         button.style.left = `${leftPosition}px`
       } else {
         button.classList.remove('fixed-position')
@@ -110,7 +110,6 @@ import { themeConfig } from '@/config'
     position: fixed;
     top: 6rem;
     margin-bottom: 0;
-    padding-left: 0.75rem;
     z-index: 10;
   }
 </style>

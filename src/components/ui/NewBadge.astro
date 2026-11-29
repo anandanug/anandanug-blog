@@ -1,0 +1,72 @@
+---
+/**
+ * "New" badge with a hand-drawn circle, shown next to recently published posts.
+ *
+ * Whether a post still counts as new is decided in the visitor's browser, so the badge
+ * disappears on its own after NEW_DAYS without needing a rebuild.
+ */
+const NEW_DAYS = 14
+
+interface Props {
+  pubDate: Date
+}
+
+const { pubDate } = Astro.props
+const newUntil = new Date(pubDate.getTime() + NEW_DAYS * 24 * 60 * 60 * 1000).toISOString()
+---
+
+<span class="new-badge" data-new-until={newUntil} hidden>
+  New
+  <svg class="new-badge-circle" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      d="M14 27 C 2 14, 34 2, 66 4 C 97 6, 100 31, 68 36 C 38 40, 2 35, 4 20 C 6 9, 34 3, 60 6 C 70 7, 78 9, 84 12"
+    ></path>
+  </svg>
+</span>
+
+<script>
+  function showNewBadges() {
+    const now = Date.now()
+    document.querySelectorAll<HTMLElement>('.new-badge[data-new-until]').forEach((badge) => {
+      const until = Date.parse(badge.dataset.newUntil ?? '')
+      badge.hidden = !(until > now)
+    })
+  }
+
+  showNewBadges()
+  document.addEventListener('astro:page-load', showNewBadges)
+</script>
+
+<style>
+  .new-badge {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    padding: 0 0.25rem;
+    font-size: var(--font-size-m);
+    line-height: 1.2;
+    color: var(--new);
+    white-space: nowrap;
+  }
+
+  .new-badge[hidden] {
+    display: none;
+  }
+
+  .new-badge-circle {
+    position: absolute;
+    inset: -0.3em -0.4em;
+    width: calc(100% + 0.8em);
+    height: calc(100% + 0.6em);
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .new-badge-circle path {
+    fill: none;
+    stroke: var(--new);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+</style>

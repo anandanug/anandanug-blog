@@ -1,5 +1,6 @@
 ---
 import type { PostListProps } from '@/types'
+import NewBadge from '@/components/ui/NewBadge.astro'
 
 const {
   posts,
@@ -53,7 +54,10 @@ const pad = (n: number) => String(n).padStart(2, '0')
               {monthGroup.posts.map((post) => (
                 <li>
                   <a href={`/${post.id}/`} class="post-item">
-                    <span class="title">{post.data.title}</span>
+                    <span class="title-wrap">
+                      <span class="title">{post.data.title}</span>
+                      <NewBadge pubDate={post.data.pubDate} />
+                    </span>
                     <time class="day date" datetime={post.data.pubDate.toISOString()}>
                       {pad(post.data.pubDate.getDate())}
                     </time>
@@ -139,8 +143,16 @@ const pad = (n: number) => String(n).padStart(2, '0')
     transition: opacity 0.15s ease-out;
   }
 
-  .title {
+  .title-wrap {
     flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .title {
+    flex: 0 1 auto;
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -148,6 +160,19 @@ const pad = (n: number) => String(n).padStart(2, '0')
   }
 
   @media (max-width: 480px) {
+    /* Let the badge flow right after the last word of a wrapped title */
+    .title-wrap {
+      display: block;
+    }
+
+    .title-wrap .title {
+      display: inline;
+    }
+
+    .title-wrap :global(.new-badge) {
+      margin-left: 0.6rem;
+    }
+
     .post-item {
       height: auto;
       min-height: 2.5rem;

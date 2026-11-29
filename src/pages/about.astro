@@ -1,28 +1,43 @@
 ---
 import IndexLayout from '@/layouts/IndexLayout.astro'
-import { getEntry } from 'astro:content'
-import { render } from 'astro:content'
+import { getEntry, render } from 'astro:content'
 import { themeConfig } from '@/config'
 
-const aboutEntry = await getEntry('about', 'about')
+// The About page has its own content (me.md); about.md is the homepage intro.
+const aboutEntry = await getEntry('about', 'me')
 const { Content } = aboutEntry ? await render(aboutEntry) : { Content: null }
 ---
 
-<IndexLayout title={`About Me · ${themeConfig.site.title}`} description={themeConfig.site.description}>
-  {Content ? (
-    <div class="about-content prose">
-      <Content />
-    </div>
-  ) : (
-    <div class="about-content">
-      <p>About me content coming soon...</p>
-    </div>
-  )}
+<IndexLayout
+  title={`About Me · ${themeConfig.site.title}`}
+  description={themeConfig.site.description}
+>
+  <h1 class="about-title">About Me</h1>
+  {
+    Content ? (
+      <div class="about-content prose">
+        <Content />
+      </div>
+    ) : (
+      <div class="about-content">
+        <p>About me content coming soon...</p>
+      </div>
+    )
+  }
 </IndexLayout>
 
 <style>
+  .about-title {
+    margin: 1.5rem 0 2.5rem;
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-bold);
+  }
+
   .about-content {
     max-width: 100%;
   }
-</style>
 
+  .about-content > :global(:first-child) {
+    margin-top: 0;
+  }
+</style>

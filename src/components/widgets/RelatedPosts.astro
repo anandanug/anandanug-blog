@@ -24,24 +24,26 @@ const scoredPosts = otherPosts.map((post) => {
     ...(post.data.label ? [post.data.label] : [])
   ].map((t) => t.toLowerCase())
 
-  let score = 0
-  for (const tag of postTags) {
-    if (normalizedCurrentTags.includes(tag)) {
-      score += 1
+  // Tags this post shares with the current one (original casing, for display)
+  const sharedTags = [
+    ...(post.data.tags || []),
+    ...(post.data.labels || []),
+    ...(post.data.label ? [post.data.label] : [])
+  ].filter((tag, i) => normalizedCurrentTags.includes(postTags[i]))
+
+  return { post, score: sharedTags.length, sharedTags }
+})
+
+// Only posts that share at least one category; most shared tags first, then newest
+const relatedPosts = scoredPosts
+  .filter((item) => item.score > 0)
+  .sort((a, b) => {
+    if (b.score !== a.score) {
+      return b.score - a.score
     }
-  }
-  return { post, score }
-})
-
-// Sort primarily by relevance, secondarily by publication date
-scoredPosts.sort((a, b) => {
-  if (b.score !== a.score) {
-    return b.score - a.score
-  }
-  return b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf()
-})
-
-const relatedPosts = scoredPosts.slice(0, maxPosts).map((item) => item.post)
+    return b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf()
+  })
+  .slice(0, maxPosts)
 ---
 
 {
@@ -53,13 +55,9 @@ const relatedPosts = scoredPosts.slice(0, maxPosts).map((item) => item.post)
       </div>
 
       <div class="related-grid">
-        {relatedPosts.map((post) => {
-          const postTags = [
-            ...(post.data.tags || []),
-            ...(post.data.labels || []),
-            ...(post.data.label ? [post.data.label] : [])
-          ]
-          const displayTag = postTags[0]
+        {relatedPosts.map(({ post, sharedTags }) => {
+          // Show the category that makes this post related
+          const displayTag = sharedTags[0]
 
           return (
             <a href={`/${post.id}/`} class="related-card">

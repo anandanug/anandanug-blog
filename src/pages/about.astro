@@ -2,6 +2,7 @@
 import IndexLayout from '@/layouts/IndexLayout.astro'
 import { getEntry, render } from 'astro:content'
 import { themeConfig } from '@/config'
+import Certifications from '@/components/widgets/Certifications.astro'
 
 // The About page has its own content (me.md); about.md is the homepage intro.
 const aboutEntry = await getEntry('about', 'me')
@@ -12,11 +13,11 @@ const { Content } = aboutEntry ? await render(aboutEntry) : { Content: null }
   title={`About Me · ${themeConfig.site.title}`}
   description={themeConfig.site.description}
 >
-  <h1 class="about-title">About Me</h1>
   {
     Content ? (
       <div class="about-content prose">
         <Content />
+        <Certifications />
       </div>
     ) : (
       <div class="about-content">
@@ -27,17 +28,55 @@ const { Content } = aboutEntry ? await render(aboutEntry) : { Content: null }
 </IndexLayout>
 
 <style>
-  .about-title {
-    margin: 1.5rem 0 2.5rem;
-    font-size: var(--font-size-m);
-    font-weight: var(--font-weight-bold);
-  }
-
   .about-content {
     max-width: 100%;
+    margin-top: 1.5rem;
   }
 
   .about-content > :global(:first-child) {
     margin-top: 0;
+  }
+
+  /* Section headings (Pengalaman, Pendidikan, Sertifikasi): quiet uppercase labels */
+  .about-content :global(h2) {
+    margin: 3.5rem 0 1.5rem;
+    color: var(--text-secondary);
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Organisation / issuer names: the strongest line in each entry */
+  .about-content :global(h3) {
+    margin: 2.25rem 0 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.5;
+  }
+
+  .about-content :global(h2 + h3),
+  .about-content :global(h2 + p + h3) {
+    margin-top: 0;
+  }
+
+  /* Role · location · dates line: role in primary, the rest muted */
+  .about-content :global(p:has(> em:first-child)) {
+    margin: 0.125rem 0 0.75rem;
+    color: var(--text-secondary);
+    font-size: var(--font-size-s);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+  }
+
+  .about-content :global(ul + p:has(> em:first-child)) {
+    margin-top: 1.5rem;
+  }
+
+  .about-content :global(p:has(> em:first-child) > em:first-child) {
+    color: var(--text-primary);
+    font-size: inherit;
+    font-style: normal !important;
   }
 </style>

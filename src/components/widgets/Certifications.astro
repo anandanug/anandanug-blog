@@ -1,0 +1,98 @@
+---
+import { certifications } from '@/data/certifications'
+---
+
+<section class="certs">
+  <h2>Sertifikasi</h2>
+  <p>Beberapa sertifikasi yang udah gue kantongin:</p>
+  {
+    certifications.map((group) => (
+      <>
+        <h3>{group.issuer}</h3>
+        <ul class="cert-grid">
+          {group.items.map((cert) => (
+            <li>
+              <a class="cert" href={cert.url} target="_blank" rel="noopener noreferrer">
+                {cert.badge ? (
+                  <img class="cert-badge" src={cert.badge} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span class="cert-badge cert-badge--empty" aria-hidden="true">
+                    {group.issuer}
+                  </span>
+                )}
+                <span class="cert-name">{cert.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+</section>
+
+<style>
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0.75rem 0 1.5rem;
+    list-style: none;
+  }
+
+  .cert-grid li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .cert-grid li::before,
+  .cert-grid li::marker {
+    content: none;
+  }
+
+  .certs .cert {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 0.75rem 0.5rem;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s ease-out;
+  }
+
+  .certs .cert:hover {
+    background: var(--code-bg);
+    text-decoration: none;
+  }
+
+  .cert-badge {
+    width: 5.5rem;
+    height: 5.5rem;
+    object-fit: contain;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .cert-badge--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--code-bg);
+    border: 0.5px solid var(--border);
+    color: var(--text-secondary);
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .cert-name {
+    font-size: var(--font-size-s);
+    line-height: 1.35;
+  }
+</style>

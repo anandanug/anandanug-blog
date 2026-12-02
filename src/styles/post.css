@@ -94,7 +94,6 @@
   border-collapse: separate;
   border-spacing: 0;
   margin: 1.75em 0;
-  font-size: var(--font-size-m);
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
@@ -108,6 +107,14 @@
   border-bottom: 1px solid var(--border);
   padding: 0.5em 1em;
   text-align: left;
+}
+
+/* One step below body text so dense data reads as supporting detail.
+   Set on every element inside the table because `.prose *` forces body size. */
+.prose table,
+.prose table * {
+  font-size: var(--font-size-s);
+  line-height: 1.5;
 }
 
 .prose th:last-child,

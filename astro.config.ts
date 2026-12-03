@@ -23,6 +23,10 @@ const newestPost = new Date(Math.max(0, ...[...lastModified.values()].map((d) =>
 
 export default defineConfig({
   site: themeConfig.site.website,
+  // Astro 7 defaults to JSX whitespace rules, which drop the spaces between
+  // elements on separate lines (nav links, footer, badges). Keep Astro 5's
+  // lossless compression.
+  compressHTML: true,
   image: {
     service: {
       entrypoint: 'astro/assets/services/sharp',

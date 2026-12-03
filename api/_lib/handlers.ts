@@ -16,7 +16,7 @@ export interface HandlerEnv {
   allowedHosts?: RegExp
 }
 
-const DEFAULT_HOSTS = /^(anandanug\.com|www\.anandanug\.com|[a-z0-9-]+\.vercel\.app|localhost|127\.0\.0\.1)$/
+const DEFAULT_HOSTS = /^(anandanugg\.com|www\.anandanugg\.com|[a-z0-9-]+\.vercel\.app|localhost|127\.0\.0\.1)$/
 const KINDS: Kind[] = ['view', 'read']
 const known = new Set<string>(POST_IDS)
 

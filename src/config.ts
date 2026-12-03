@@ -3,7 +3,7 @@ import type { ThemeConfig } from './types'
 export const themeConfig: ThemeConfig = {
   // SITE INFO ///////////////////////////////////////////////////////////////////////////////////////////
   site: {
-    website: 'https://anandanug.com/', // Site domain
+    website: 'https://www.anandanugg.com/', // Site domain
     title: 'Ananda A. Ramadhan', // Site title
     author: 'Ananda Anugrah Ramadhan', // Author name
     description: 'Personal blog of Ananda A. Ramadhan', // Site description

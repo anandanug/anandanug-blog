@@ -32,7 +32,7 @@ numbers can be recomputed from these events.
    the sidebar stays hidden.
 3. Project → **Analytics** → enable **Web Analytics**. It is the independent check
    (see below) and the only source for a historical baseline.
-4. Deploy. First check: `curl https://anandanug.com/api/view?id=<a viewId>` should
+4. Deploy. First check: `curl https://www.anandanugg.com/api/view?id=<a viewId>` should
    return JSON, not 404. If it returns 404, Vercel did not pick up the `api/` folder
    for this project and the function needs moving into Astro (`@astrojs/vercel`).
 5. Open the blog once with `?notrack=1` on every browser you use, so your own visits

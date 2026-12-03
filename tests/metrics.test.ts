@@ -24,7 +24,7 @@ function post(
   headers: Record<string, string> = {}
 ): Promise<Response> {
   return handleRecord(
-    new Request('https://anandanug.com/api/view', {
+    new Request('https://www.anandanugg.com/api/view', {
       method: 'POST',
       body: JSON.stringify(body),
       headers: { 'user-agent': CHROME, 'x-real-ip': '203.0.113.7', ...headers }
@@ -34,7 +34,7 @@ function post(
 }
 
 async function stats(env: HandlerEnv, id = ID) {
-  const res = await handleStats(new Request(`https://anandanug.com/api/view?id=${id}`), env)
+  const res = await handleStats(new Request(`https://www.anandanugg.com/api/view?id=${id}`), env)
   return res.json()
 }
 
@@ -118,6 +118,17 @@ test('unknown post ids, bad kinds and foreign origins are rejected', async () =>
     403
   )
   assert.equal((await stats(env)).total, 0)
+})
+
+test('views from the blog domains are accepted', async () => {
+  const { env } = setup()
+  for (const origin of [
+    'https://www.anandanugg.com',
+    'https://anandanugg.com',
+    'https://anandanug-blog-dvec.vercel.app'
+  ]) {
+    assert.equal((await post(env, { id: ID, kind: 'view' }, { origin })).status, 202, origin)
+  }
 })
 
 test('baselines add to views and total but not to the read-rate base', async () => {

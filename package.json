@@ -1,5 +1,6 @@
 {
-  "name": "astro-chiri",
+  "name": "anandanugg-blog",
+  "private": true,
   "type": "module",
   "version": "1.0.0",
   "license": "MIT",
@@ -14,7 +15,6 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "new": "tsx scripts/new-post.ts",
-    "update-theme": "tsx scripts/update-theme.ts",
     "dev:api": "tsx scripts/dev-api.ts",
     "gen:post-ids": "tsx scripts/gen-post-ids.ts",
     "test": "tsx --test tests/*.test.ts",

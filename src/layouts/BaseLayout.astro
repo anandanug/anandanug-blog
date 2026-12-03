@@ -23,6 +23,14 @@ const finalWidth = shouldUseCustomWidth ? `${widthValue}rem` : '25rem'
     <ThemeManager />
     {fadeAnimation && <ClientRouter />}
     <slot name="head" />
+    <!-- ?notrack=1 on any page stops counting your own visits in this browser; ?notrack=0 undoes it -->
+    <script is:inline>
+      try {
+        const flag = new URLSearchParams(location.search).get('notrack')
+        if (flag === '1') localStorage.setItem('rs:ignore', '1')
+        if (flag === '0') localStorage.removeItem('rs:ignore')
+      } catch {}
+    </script>
     <!-- Vercel Web Analytics: independent check for the reader metrics (docs/metrics.md) -->
     <Analytics />
   </head>

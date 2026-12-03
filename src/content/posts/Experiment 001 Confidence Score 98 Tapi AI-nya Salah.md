@@ -1,5 +1,5 @@
 ---
-title: 'Experiment 001: Memangkas 94% Tiket Ambigu yang Lolos'
+title: 'Experiment 001: Confidence Score 98, Tapi AI-nya Salah'
 pubDate: '2026-11-28'
 tags:
   - AI

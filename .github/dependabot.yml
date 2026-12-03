@@ -7,12 +7,11 @@ updates:
       interval: 'weekly'
       day: 'monday'
       time: '09:00'
-    # Allow automatic merging of non-major version updates
     open-pull-requests-limit: 10
     allow:
       - dependency-type: 'all'
     assignees:
-      - 'the3ash'
+      - 'anandanug'
     commit-message:
       prefix: 'deps'
       prefix-development: 'dev'
@@ -23,12 +22,6 @@ updates:
       - 'automated'
     # Group minor and patch updates together
     groups:
-      react:
-        patterns:
-          - 'react*'
-        update-types:
-          - 'minor'
-          - 'patch'
       vite:
         patterns:
           - 'vite*'
@@ -65,7 +58,6 @@ updates:
         patterns:
           - '*'
         exclude-patterns:
-          - 'react*'
           - 'vite*'
           - '@vitejs/*'
           - 'eslint*'
@@ -88,7 +80,7 @@ updates:
       time: '09:00'
     open-pull-requests-limit: 10
     assignees:
-      - 'the3ash'
+      - 'anandanug'
     commit-message:
       prefix: 'github-actions'
       include: 'scope'

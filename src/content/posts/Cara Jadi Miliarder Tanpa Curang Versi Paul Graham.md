@@ -1,5 +1,5 @@
 ---
-title: 'Yang Gue Pelajari dari Paul Graham soal Jadi Miliarder Tanpa Curang'
+title: 'Cara Jadi Miliarder Tanpa Curang, Versi Paul Graham'
 pubDate: '2026-12-03'
 tags:
   - Startup

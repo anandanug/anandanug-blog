@@ -26,7 +26,7 @@
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/besley": "^5.3.0",
     "@fontsource/nothing-you-could-do": "^5.3.0",
-    "@playform/inline": "^0.1.2",
+    "@playform/inline": "0.1.2",
     "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.14",
     "astro-og-canvas": "^0.10.0",
@@ -57,5 +57,11 @@
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "deepmerge-ts": "^8.0.2",
+      "@netlify/blobs": "-"
+    }
   }
 }

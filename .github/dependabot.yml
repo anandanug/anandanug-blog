@@ -10,6 +10,11 @@ updates:
     open-pull-requests-limit: 10
     allow:
       - dependency-type: 'all'
+    ignore:
+      # rehype-katex renders math with its own katex ^0.16; the CSS must match it.
+      # Lift this when rehype-katex moves to a newer katex.
+      - dependency-name: 'katex'
+        versions: ['>=0.17.0']
     assignees:
       - 'anandanug'
     commit-message:

@@ -48,7 +48,7 @@ export async function handleRecord(req: Request, env: HandlerEnv): Promise<Respo
   const now = env.now?.() ?? new Date()
   const ua = (req.headers.get('user-agent') ?? '').slice(0, 300)
   const vh = await visitorHash(clientIp(req.headers), ua, env.salt, now)
-  let ref = ''
+  let ref: string
   try {
     ref = body.ref ? new URL(String(body.ref)).hostname : ''
   } catch {

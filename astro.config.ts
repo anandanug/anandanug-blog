@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config'
+import { unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import playformInline from '@playform/inline'
@@ -22,6 +23,10 @@ const newestPost = new Date(Math.max(0, ...[...lastModified.values()].map((d) =>
 
 export default defineConfig({
   site: themeConfig.site.website,
+  // Astro 7 defaults to JSX whitespace rules, which drop the spaces between
+  // elements on separate lines (nav links, footer, badges). Keep Astro 5's
+  // lossless compression.
+  compressHTML: true,
   image: {
     service: {
       entrypoint: 'astro/assets/services/sharp',
@@ -33,15 +38,17 @@ export default defineConfig({
       theme: 'css-variables',
       wrap: false
     },
-    remarkPlugins: [
-      remarkMath,
-      remarkDirective,
-      remarkMarginNote,
-      remarkEmbeddedMedia,
-      remarkReadingTime,
-      remarkTOC
-    ],
-    rehypePlugins: [rehypeKatex, rehypeCleanup, rehypeImageProcessor, rehypeCopyCode]
+    processor: unified({
+      remarkPlugins: [
+        remarkMath,
+        remarkDirective,
+        remarkMarginNote,
+        remarkEmbeddedMedia,
+        remarkReadingTime,
+        remarkTOC
+      ],
+      rehypePlugins: [rehypeKatex, rehypeCleanup, rehypeImageProcessor, rehypeCopyCode]
+    })
   },
   integrations: [
     playformInline({

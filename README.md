@@ -1,63 +1,46 @@
-# Chiri 🌸
+# anandanugg.com
 
-![screenshot-light](public/screenshots/screenshot-light.png)
-![screenshot-dark](public/screenshots/screenshot-dark.png)
+Source for [anandanugg.com](https://www.anandanugg.com), Ananda A. Ramadhan's blog about AI, engineering, startups and economics. Posts are written in Indonesian.
 
-Chiri is a minimal blog theme built with [Astro](https://astro.build), offering customization options while preserving its clean aesthetic.
+Built with [Astro](https://astro.build) and deployed on [Vercel](https://vercel.com). The design started from the [Chiri](https://github.com/the3ash/astro-chiri) theme by 3ASH and has since diverged; it is no longer synced with upstream.
 
-Check the [demo](https://chiri.the3ash.com/) for more details.
+## Run it locally
 
-## Features
+Requires a current Node.js LTS and pnpm 9 (the lockfile is pnpm 9; newer majors refuse the `sharp`/`esbuild` build scripts).
 
-- [x] Build with Astro
-- [x] Responsive
-- [x] Light / Dark mode
-- [x] MDX
-- [x] KaTeX
-- [x] Sitemap
-- [x] OpenGraph
-- [x] RSS
+```bash
+pnpm install
+pnpm dev
+```
 
-## Getting Started
+The reader metrics on each post come from a Vercel function. To see them in `pnpm dev`, also run `pnpm dev:api` (add `SEED=1` for fake counts). See [docs/metrics.md](docs/metrics.md).
 
-1. [Fork](https://github.com/the3ash/astro-chiri/fork) this repository, or use this template to [create a new repository](https://github.com/new?template_name=astro-chiri&template_owner=the3ash).
+## Writing
 
-2. Run the following commands:
-
-   ```bash
-   git clone <your-repo-url>
-
-   cd <your-repo-name>
-
-   pnpm install
-
-   pnpm dev
-   ```
-
-3. Edit `src/config.ts` and `src/content/about/about.md` to your liking.
-
-4. Use `pnpm new <title>` to create new posts, or add your posts to `src/content/posts`.
-
-5. You need to set adapter as follows before deploying to Netlify, Vercel, or other platforms, but you can set `linkCard` to `false` in `src/config.ts` to skip this step:
-   - **Netlify**: `pnpm add @astrojs/netlify` and add `adapter: netlify()` in `astro.config.ts`.
-   - **Vercel**: `pnpm add @astrojs/vercel` and add `adapter: vercel()` in `astro.config.ts`.
-   - **Static (e.g. GitHub Pages)**: `pnpm add @astrojs/static` and add `adapter: static()` in `astro.config.ts`.
-   - Refer to [Astro Deployment Guides](https://docs.astro.build/en/guides/deploy/) for more details.
-
-&emsp;[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start) [![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/new)
+- `pnpm new <title>` creates `src/content/posts/<slug>.md` with frontmatter. Prefix the title with `_` for a draft; files starting with `_` are never published.
+- Every published post needs a unique `viewId` in its frontmatter. `pnpm build` regenerates `api/_lib/post-ids.ts` from them.
+- Images go in `src/content/posts/_assets/`.
+- Site settings (title, description, features) live in `src/config.ts`.
 
 ## Commands
 
-- `pnpm new <title>` - Create a new post (use `_title` for drafts)
-- `pnpm update-theme` - Update the theme to the latest version
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Dev server on http://localhost:4321 |
+| `pnpm dev:api` | Local stand-in for the metrics function on port 4399 |
+| `pnpm build` | Regenerate post ids, then build the static site into `dist/` |
+| `pnpm preview` | Serve `dist/` |
+| `pnpm lint` / `pnpm format:check` | ESLint / Prettier (both enforced in CI) |
+| `pnpm test` | Unit tests (`tests/*.test.ts`) |
+| `pnpm test:seo` | Checks on the built site (run after `pnpm build`) |
+| `pnpm gen:post-ids` | Regenerate `api/_lib/post-ids.ts` only |
 
-## References
+CI (`.github/workflows/ci.yml`) runs all of the above on every push and pull request to `main`.
 
-- https://paco.me/
-- https://benji.org/
-- https://shud.in/
-- https://retypeset.radishzz.cc/
+## Deployment
+
+Vercel builds `main` on every push and builds a preview for every pull request. Security and cache headers are in `vercel.json`. The metrics function in `api/` needs Upstash Redis and a `METRICS_SALT`; setup is in [docs/metrics.md](docs/metrics.md). SEO decisions are recorded in [docs/seo.md](docs/seo.md).
 
 ## License
 
-MIT
+Code is MIT licensed, see [LICENSE](LICENSE). It includes code from the Chiri theme, © 3ASH.

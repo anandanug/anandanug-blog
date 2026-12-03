@@ -17,6 +17,7 @@ import CopyCode from '@/components/ui/CopyCode.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import RelatedPosts from '@/components/widgets/RelatedPosts.astro'
 import ArticleHeader from '@/components/widgets/ArticleHeader.astro'
+import ReadStats from '@/components/widgets/ReadStats.astro'
 
 import { themeConfig } from '@/config'
 
@@ -29,7 +30,8 @@ const {
   labels = [],
   label,
   author,
-  currentSlug
+  currentSlug,
+  viewId
 } = Astro.props as PostLayoutProps
 
 const postSlug = Astro.url.pathname.split('/').filter(Boolean).pop() || ''
@@ -65,7 +67,10 @@ const allTags = Array.from(new Set([...tags, ...labels, ...(label ? [label] : []
           label={label}
           author={author}
           readingTime={readingTime}
-        />
+        >
+          {viewId && <span slot="meta" class="read-stats-inline" />}
+        </ArticleHeader>
+        {viewId && <ReadStats viewId={viewId} />}
 
         <article class="content">
           <slot />
@@ -94,5 +99,21 @@ const allTags = Array.from(new Set([...tags, ...labels, ...(label ? [label] : []
 
   .post-container main {
     flex: 1;
+  }
+
+  /* Narrow screens: its own line inside the header's bottom margin, so filling it
+     in after load never pushes the article down. */
+  .read-stats-inline {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    white-space: nowrap;
+  }
+
+  /* Wide screens show the right sidebar instead (see ReadStats.astro). */
+  @media (min-width: 76rem) {
+    .read-stats-inline {
+      display: none;
+    }
   }
 </style>

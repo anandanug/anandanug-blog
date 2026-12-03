@@ -1,5 +1,6 @@
 ---
 title: 'Cara Jadi Miliarder Tanpa Curang, Versi Paul Graham'
+viewId: cara-jadi-miliarder-tanpa-curang-versi-paul-graham
 pubDate: '2026-12-03'
 tags:
   - Startup

@@ -17,6 +17,7 @@ export interface PostLayoutProps {
   label?: string
   author?: string
   currentSlug?: string
+  viewId?: string
 }
 
 // Transition props interface

@@ -1,5 +1,6 @@
 ---
 title: 'Experiment 001: Confidence Score 98, Tapi AI-nya Salah'
+viewId: experiment-001-confidence-score-98-tapi-ai-nya-salah
 pubDate: '2026-11-28'
 tags:
   - AI

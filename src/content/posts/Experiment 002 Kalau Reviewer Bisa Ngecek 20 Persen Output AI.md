@@ -1,5 +1,6 @@
 ---
 title: 'Experiment 002: Kalau Reviewer Bisa Ngecek 20% Output AI, Mana yang Harus Dicek Duluan?'
+viewId: experiment-002-kalau-reviewer-bisa-ngecek-20-persen-output-ai
 pubDate: '2026-12-02'
 tags:
   - AI

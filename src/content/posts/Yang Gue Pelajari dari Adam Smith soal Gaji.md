@@ -1,5 +1,6 @@
 ---
 title: 'Yang Gue Pelajari dari Adam Smith soal Gaji'
+viewId: yang-gue-pelajari-dari-adam-smith-soal-gaji
 pubDate: '2026-11-29'
 tags:
   - Career

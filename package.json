@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "pnpm exec tsx scripts/toggle-proxy.ts",
+    "prebuild": "pnpm exec tsx scripts/toggle-proxy.ts && pnpm exec tsx scripts/gen-post-ids.ts",
     "build": "pnpm run prebuild && astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -14,7 +14,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "new": "tsx scripts/new-post.ts",
-    "update-theme": "tsx scripts/update-theme.ts"
+    "update-theme": "tsx scripts/update-theme.ts",
+    "dev:api": "tsx scripts/dev-api.ts",
+    "gen:post-ids": "tsx scripts/gen-post-ids.ts",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",

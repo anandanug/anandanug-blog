@@ -1,0 +1,172 @@
+---
+/**
+ * Reader metrics for one post: a fixed sidebar on the right on wide screens, and a
+ * short line next to the date (via the `ReadStatsInline` slot) on narrow ones.
+ * Also sends the view/read events. Definitions: api/_lib/metrics.ts.
+ * Visit any page with ?notrack=1 to stop counting your own visits on that browser
+ * (?notrack=0 undoes it).
+ */
+interface Props {
+  viewId: string
+}
+const { viewId } = Astro.props
+---
+
+<aside class="read-stats" data-view-id={viewId} aria-label="Statistik pembaca" hidden></aside>
+
+<script>
+  import { statLines, type StatsPayload } from '@/utils/read-stats'
+
+  const ENDPOINT = '/api/view'
+  const VIEW_AFTER_MS = 5000
+  const READ_AT = 0.9
+
+  let cleanup: (() => void) | null = null
+
+  function ignoringSelf(): boolean {
+    try {
+      const flag = new URLSearchParams(location.search).get('notrack')
+      if (flag === '1') localStorage.setItem('rs:ignore', '1')
+      if (flag === '0') localStorage.removeItem('rs:ignore')
+      return localStorage.getItem('rs:ignore') === '1'
+    } catch {
+      return false
+    }
+  }
+
+  function send(id: string, kind: 'view' | 'read') {
+    const body = JSON.stringify({ id, kind, ref: document.referrer })
+    try {
+      if (navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: 'application/json' }))) return
+    } catch {
+      /* fall through to fetch */
+    }
+    fetch(ENDPOINT, {
+      method: 'POST',
+      body,
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' }
+    }).catch(() => {})
+  }
+
+  function line(value: string, label: string): HTMLElement {
+    const p = document.createElement('p')
+    const v = document.createElement('span')
+    const l = document.createElement('span')
+    v.className = 'rs-value'
+    l.className = 'rs-label'
+    v.textContent = value
+    l.textContent = label
+    p.append(v, l)
+    return p
+  }
+
+  async function render(aside: HTMLElement, id: string) {
+    try {
+      const res = await fetch(`${ENDPOINT}?id=${encodeURIComponent(id)}`)
+      if (!res.ok) return
+      const lines = statLines((await res.json()) as StatsPayload)
+      if (!lines.length) return
+      aside.replaceChildren(...lines.map((s) => line(s.value, s.label)))
+      aside.hidden = false
+      const inline = document.querySelector<HTMLElement>('.read-stats-inline')
+      if (inline) inline.textContent = lines[0].inline
+    } catch {
+      /* metrics are optional: leave them hidden */
+    }
+  }
+
+  function track(id: string): () => void {
+    const article = document.querySelector<HTMLElement>('article.content')
+    const isVisible = () =>
+      document.visibilityState === 'visible' &&
+      !(document as Document & { prerendering?: boolean }).prerendering
+    let visibleMs = 0
+    let viewSent = false
+    let reachedEnd = false
+    let readSent = false
+
+    const maybeSendRead = () => {
+      if (viewSent && reachedEnd && !readSent) {
+        readSent = true
+        send(id, 'read')
+      }
+    }
+    const timer = window.setInterval(() => {
+      if (!isVisible()) return
+      visibleMs += 500
+      if (visibleMs >= VIEW_AFTER_MS) {
+        window.clearInterval(timer)
+        viewSent = true
+        send(id, 'view')
+        maybeSendRead()
+      }
+    }, 500)
+    const onScroll = () => {
+      if (!article || reachedEnd) return
+      const rect = article.getBoundingClientRect()
+      if (window.innerHeight >= rect.top + rect.height * READ_AT) {
+        reachedEnd = true
+        maybeSendRead()
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }
+
+  function init() {
+    cleanup?.()
+    cleanup = null
+    const aside = document.querySelector<HTMLElement>('.read-stats')
+    const id = aside?.dataset.viewId
+    if (!aside || !id) return
+    render(aside, id)
+    if (!ignoringSelf() && !navigator.webdriver) cleanup = track(id)
+  }
+
+  document.addEventListener('astro:page-load', init)
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.()
+    cleanup = null
+  })
+</script>
+
+<style>
+  .read-stats {
+    display: none;
+    font-family: var(--sans);
+    font-size: var(--font-size-s);
+    line-height: 1.45;
+  }
+
+  /* Mirrors the TOC on the left: 40rem content + two 13rem columns + gaps. */
+  @media (min-width: 76rem) {
+    .read-stats:not([hidden]) {
+      display: block;
+      position: fixed;
+      top: 12rem;
+      right: min(3rem, calc((100vw - 40rem) / 2 - 17rem));
+      width: 13rem;
+      z-index: 10;
+    }
+  }
+
+  .read-stats :global(p) {
+    margin: 0 0 1rem;
+  }
+
+  .read-stats :global(.rs-value) {
+    display: block;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .read-stats :global(.rs-label) {
+    display: block;
+    color: var(--text-secondary);
+  }
+</style>

@@ -42,6 +42,11 @@ export default defineConfig({
     sitemap()
   ],
   vite: {
+    // Dev only: the metrics function (api/view.ts) runs on Vercel in production
+    // and via `pnpm dev:api` locally.
+    server: {
+      proxy: { '/api/view': 'http://127.0.0.1:4399' }
+    },
     resolve: {
       alias: {
         '@': path.resolve('./src')

@@ -24,9 +24,10 @@ const formattedDate = isNaN(dateObj.getTime())
   <h1 class="article-title">{title}</h1>
   {
     formattedDate && (
-      <time class="article-date" datetime={dateObj.toISOString()}>
-        {formattedDate}
-      </time>
+      <p class="article-date">
+        <time datetime={dateObj.toISOString()}>{formattedDate}</time>
+        <slot name="meta" />
+      </p>
     )
   }
 </header>
@@ -49,5 +50,7 @@ const formattedDate = isNaN(dateObj.getTime())
     font-size: var(--font-size-m) !important;
     line-height: 1.75;
     color: var(--text-secondary);
+    margin: 0 !important;
+    position: relative;
   }
 </style>

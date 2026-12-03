@@ -8,6 +8,8 @@ const posts = defineCollection({
   schema: () =>
     z.object({
       title: z.string(),
+      // Stable id for reader metrics. Never change it after publishing, even if the title or file is renamed.
+      viewId: z.string().regex(/^[a-z0-9-]+$/).optional(),
       // Transform string to Date object
       pubDate: z.coerce.date(),
       image: z.string().optional(),

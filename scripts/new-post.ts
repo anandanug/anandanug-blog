@@ -36,6 +36,7 @@ mkdirSync(dirname(fullPath), { recursive: true })
 // Generate frontmatter with current date
 const content: string = `---
 title: ${displayTitle}
+viewId: ${fileName.replace(/^_/, '').replace(/_/g, '-')}
 pubDate: '${new Date().toISOString().split('T')[0]}'
 ---
 

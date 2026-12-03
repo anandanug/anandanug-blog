@@ -64,5 +64,5 @@ Permintaan pencarian berbahasa Indonesia untuk Experiment 001/002 tipis; nilai p
 ## Temuan yang belum diubah
 
 - `/about` dan `/about/` sama-sama 200. Canonical sudah menunjuk ke versi `/`, jadi aman. `trailingSlash` di Vercel tidak dipakai karena akan me-redirect `/api/view`.
-- `http://anandanugg.com/` butuh 2 redirect (308) untuk sampai ke `https://www.`. Masih wajar; bisa dirapikan di Vercel → Domains.
+- `http://anandanugg.com/` butuh 2 redirect (308) untuk sampai ke `https://www.`: dulu HTTP → HTTPS di host yang sama (otomatis dari Vercel, sebelum aturan domain), baru apex → `www`. Ini disengaja dan tidak bisa disingkat lewat Vercel → Domains. Urutan ini juga yang dibutuhkan HSTS, supaya browser menerima header HSTS untuk apex. Varian lain hanya 1 redirect, dan `https://www.` langsung 200.
 - PageSpeed (mobile, post Adam Smith, versi live sebelum perubahan ini): Performance 100, SEO 100, LCP 0,9 s, CLS 0. Accessibility 90 karena kontras warna dan urutan heading; gambar tanpa `width`/`height`.

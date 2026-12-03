@@ -1,5 +1,5 @@
 ---
-title: 'Cara Jadi Miliarder Tanpa Curang, Versi Paul Graham'
+title: 'Cara Jadi Miliarder Tanpa Curang, Versi Paul Graham (Co-Founder Y Combinator)'
 viewId: cara-jadi-miliarder-tanpa-curang-versi-paul-graham
 seoTitle: 'Cara Jadi Miliarder Versi Paul Graham'
 description: 'Cara jadi miliarder tanpa curang ala Paul Graham: rangkuman esai How to Earn a Billion Dollars, dari matematika pertumbuhan sampai cara nemu ide startup.'

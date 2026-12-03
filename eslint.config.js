@@ -24,6 +24,11 @@ export default [
       'astro/no-set-html-directive': 'off'
     }
   },
+  {
+    // CLI scripts report progress on stdout
+    files: ['scripts/**'],
+    rules: { 'no-console': 'off' }
+  },
   prettier,
   {
     ignores: [

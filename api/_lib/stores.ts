@@ -1,12 +1,4 @@
-import {
-  keys,
-  MAX_RAW_EVENTS,
-  type Kind,
-  type RawEvent,
-  type Reason,
-  type Stats,
-  type Store
-} from './metrics.js'
+import { keys, MAX_RAW_EVENTS, type Kind, type Reason, type Stats, type Store } from './metrics.js'
 
 const RECORD_SCRIPT = `
 local reason = 'bot'

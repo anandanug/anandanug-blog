@@ -29,7 +29,9 @@ const finalWidth = shouldUseCustomWidth ? `${widthValue}rem` : '25rem'
         const flag = new URLSearchParams(location.search).get('notrack')
         if (flag === '1') localStorage.setItem('rs:ignore', '1')
         if (flag === '0') localStorage.removeItem('rs:ignore')
-      } catch {}
+      } catch {
+        // Storage is blocked (e.g. private mode), so the opt-out cannot persist.
+      }
     </script>
     <!-- Vercel Web Analytics: independent check for the reader metrics (docs/metrics.md) -->
     <Analytics />

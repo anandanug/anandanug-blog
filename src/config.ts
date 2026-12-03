@@ -9,7 +9,8 @@ export const themeConfig: ThemeConfig = {
     description:
       'Catatan Ananda A. Ramadhan soal AI, engineering, startup, dan ekonomi: eksperimen kecil, bacaan, dan apa yang gue pelajari darinya.', // Site description
     language: 'id', // Default language (BCP 47). Posts are written in Indonesian.
-    sameAs: [] // e.g. 'https://github.com/<you>', 'https://www.linkedin.com/in/<you>/'
+    // Public profiles of the author, for schema.org Person.sameAs
+    sameAs: ['https://github.com/anandanug', 'https://www.linkedin.com/in/anandanug/']
   },
 
   // GENERAL SETTINGS ////////////////////////////////////////////////////////////////////////////////////

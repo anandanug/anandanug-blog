@@ -1,6 +1,8 @@
 ---
 title: 'Experiment 001: Confidence Score 98, Tapi AI-nya Salah'
 viewId: experiment-001-confidence-score-98-tapi-ai-nya-salah
+seoTitle: 'Confidence Score 98, Tapi AI-nya Salah'
+description: 'Confidence score LLM 98 tapi jawabannya salah. Catatan gue bikin AI customer service yang lempar tiket ke manusia kalau skornya di bawah 90, dan kenapa gagal.'
 pubDate: '2026-11-28'
 tags:
   - AI

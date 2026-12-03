@@ -8,7 +8,10 @@ export interface TOCProps {
 // Post layout props interface (generic, not tied to specific data source)
 export interface PostLayoutProps {
   title: string
+  seoTitle?: string
+  description?: string
   pubDate: Date
+  updatedDate?: Date
   image?: string
   readingTime?: ReadingTime
   toc?: TOCItem[]
@@ -37,6 +40,13 @@ export interface BaseHeadProps {
   title: string
   description: string
   ogImage?: string
+  // 'article' for blog posts, 'website' for everything else
+  ogType?: 'website' | 'article'
+  publishedTime?: Date
+  modifiedTime?: Date
+  tags?: string[]
+  // schema.org object rendered as JSON-LD
+  jsonLd?: Record<string, unknown>
 }
 
 // ImageOptimizer component props interface

@@ -17,7 +17,8 @@
     "update-theme": "tsx scripts/update-theme.ts",
     "dev:api": "tsx scripts/dev-api.ts",
     "gen:post-ids": "tsx scripts/gen-post-ids.ts",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "test:seo": "tsx --test tests/build/*.test.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",

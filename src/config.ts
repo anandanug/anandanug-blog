@@ -6,8 +6,10 @@ export const themeConfig: ThemeConfig = {
     website: 'https://www.anandanugg.com/', // Site domain
     title: 'Ananda A. Ramadhan', // Site title
     author: 'Ananda Anugrah Ramadhan', // Author name
-    description: 'Personal blog of Ananda A. Ramadhan', // Site description
-    language: 'en-US' // Default language
+    description:
+      'Catatan Ananda A. Ramadhan soal AI, engineering, startup, dan ekonomi: eksperimen kecil, bacaan, dan apa yang gue pelajari darinya.', // Site description
+    language: 'id', // Default language (BCP 47). Posts are written in Indonesian.
+    sameAs: [] // e.g. 'https://github.com/<you>', 'https://www.linkedin.com/in/<you>/'
   },
 
   // GENERAL SETTINGS ////////////////////////////////////////////////////////////////////////////////////

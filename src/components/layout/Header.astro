@@ -1,11 +1,26 @@
 ---
 import { themeConfig } from '@/config'
 import ThemeToggle from '@/components/ui/ThemeToggle.astro'
+
+// The homepage has no other heading, so the site name is its <h1>.
+const isHome = Astro.url.pathname === '/'
 ---
 
 <header>
   <nav>
-    <a href="/" class="site-title">{themeConfig.site.title}</a>
+    {
+      isHome ? (
+        <h1 class="site-title-heading">
+          <a href="/" class="site-title">
+            {themeConfig.site.title}
+          </a>
+        </h1>
+      ) : (
+        <a href="/" class="site-title">
+          {themeConfig.site.title}
+        </a>
+      )
+    }
     <div class="nav-menu">
       <a href="/" class="nav-link">Home</a>
       <a href="/articles" class="nav-link">All Articles</a>
@@ -24,6 +39,12 @@ import ThemeToggle from '@/components/ui/ThemeToggle.astro'
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
+  }
+  .site-title-heading {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
   }
   .site-title {
     font-weight: var(--font-weight-bold);

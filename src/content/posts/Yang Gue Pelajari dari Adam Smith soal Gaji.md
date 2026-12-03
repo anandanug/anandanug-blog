@@ -1,6 +1,8 @@
 ---
 title: 'Yang Gue Pelajari dari Adam Smith soal Gaji'
 viewId: yang-gue-pelajari-dari-adam-smith-soal-gaji
+seoTitle: 'Gaji Tidak Sebanding? Kata Adam Smith'
+description: 'Gaji tidak sebanding dengan pekerjaan? Pelajaran gue dari The Wealth of Nations Adam Smith: value creation beda dengan value capture, dan gaji bukan nilai lo.'
 pubDate: '2026-11-29'
 tags:
   - Career

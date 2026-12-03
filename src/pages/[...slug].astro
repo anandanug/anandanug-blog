@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection } from 'astro:content'
 import PostLayout from '@/layouts/PostLayout.astro'
 import { render } from 'astro:content'
+import { excerptFromMarkdown } from '@/utils/seo'
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts')
@@ -20,8 +21,9 @@ const { Content, remarkPluginFrontmatter } = await render(post)
 
 const readingTime = remarkPluginFrontmatter.readingTime
 const toc = remarkPluginFrontmatter.toc || []
+const description = post.data.description || excerptFromMarkdown(post.body ?? '')
 ---
 
-<PostLayout {...post.data} readingTime={readingTime} toc={toc} currentSlug={post.id}>
+<PostLayout {...post.data} description={description} readingTime={readingTime} toc={toc} currentSlug={post.id}>
   <Content />
 </PostLayout>

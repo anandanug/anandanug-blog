@@ -13,6 +13,8 @@ export interface SiteInfo {
   author: string
   description: string
   language: string
+  // Public profiles of the author (GitHub, LinkedIn, X...). Used as schema.org `sameAs`.
+  sameAs?: string[]
 }
 
 // General settings configuration type

@@ -20,10 +20,14 @@ import ArticleHeader from '@/components/widgets/ArticleHeader.astro'
 import ReadStats from '@/components/widgets/ReadStats.astro'
 
 import { themeConfig } from '@/config'
+import { blogPostingJsonLd } from '@/utils/seo'
 
 const {
   title,
+  seoTitle,
+  description = themeConfig.site.description,
   pubDate,
+  updatedDate,
   readingTime,
   toc,
   tags = [],
@@ -39,17 +43,31 @@ const slug = currentSlug || postSlug
 const ogImage = `/open-graph/${slug}.png`
 
 const allTags = Array.from(new Set([...tags, ...labels, ...(label ? [label] : [])]))
+// Search results cut titles around 60 chars; drop the site name rather than the post's words.
+const withSite = `${seoTitle || title} · ${themeConfig.site.title}`
+const pageTitle = withSite.length <= 60 ? withSite : seoTitle || title
+const jsonLd = blogPostingJsonLd({
+  title,
+  description,
+  url: new URL(Astro.url.pathname, Astro.site),
+  image: new URL(ogImage, Astro.site),
+  pubDate,
+  updatedDate,
+  author,
+  tags: allTags
+})
 ---
 
-<BaseLayout
-  title={`${title} · ${themeConfig.site.title}`}
-  description={themeConfig.site.description}
-  type="post"
->
+<BaseLayout title={pageTitle} description={description} type="post">
   <BaseHead
-    title={`${title} · ${themeConfig.site.title}`}
-    description={themeConfig.site.description}
+    title={pageTitle}
+    description={description}
     ogImage={ogImage}
+    ogType="article"
+    publishedTime={pubDate}
+    modifiedTime={updatedDate}
+    tags={allTags}
+    jsonLd={jsonLd}
     slot="head"
   />
   <div class="post-container">

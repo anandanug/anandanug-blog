@@ -31,7 +31,7 @@ Banyak orang gak kebayang seberapa gila pertumbuhan eksponensial. PG ngasih simu
 
 | Skenario | Growth per bulan | Hasil                                                   |
 | -------- | ---------------- | ------------------------------------------------------- |
-| Ekstrem  | 93%              | Dari valuasi \$2 juta jadi \$1B dalam sekitar 9,5 bulan   |
+| Ekstrem  | 93%              | Dari valuasi \$2 juta jadi \$1B dalam sekitar 9,5 bulan |
 | Lumrah   | 15%              | Dalam 5 tahun bisnis lo tumbuh sekitar 4.384 kali lipat |
 
 Angka 15% per bulan itu bukan angka mimpi. Itu lumrah di startup yang lagi jalan bagus.

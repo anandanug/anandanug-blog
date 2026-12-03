@@ -7,18 +7,18 @@ defended, never inflated ones.
 
 ## What is counted
 
-| Metric | Definition |
-|---|---|
-| Read ("Kali tulisan ini dibaca") | The post was visible for ≥5 seconds in a real browser. Bots, link previews (WhatsApp, Slack, LinkedIn…), prefetches and headless browsers are dropped. One visitor counts at most once per post every 30 minutes. |
+| Metric                                           | Definition                                                                                                                                                                                                           |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Read ("Kali tulisan ini dibaca")                 | The post was visible for ≥5 seconds in a real browser. Bots, link previews (WhatsApp, Slack, LinkedIn…), prefetches and headless browsers are dropped. One visitor counts at most once per post every 30 minutes.    |
 | Read to the end ("Yang buka, baca sampai kelar") | Reads to the end ÷ counted reads, where reading to the end means scrolling to 90% of the article. Only shown once there are ≥50 counted reads. Imported baselines don't count here because they have no scroll data. |
-| Total across all posts | The sum of reads on every post, including imported baselines. |
-| Visitor | SHA-256(salt, UTC day, IP, user agent), truncated. No cookies, the IP is never stored, and the hash changes daily. |
+| Total across all posts                           | The sum of reads on every post, including imported baselines.                                                                                                                                                        |
+| Visitor                                          | SHA-256(salt, UTC day, IP, user agent), truncated. No cookies, the IP is never stored, and the hash changes daily.                                                                                                   |
 
 Display thresholds (`src/utils/read-stats.ts`): a post's own count is shown from 50
 reads up, and the site total from 100. Below that, the space stays empty.
 
 Every request to the endpoint is also kept as a raw event in the `m:events` Redis
-stream (time, post, kind, referrer *host*, user agent, visitor hash, and whether it
+stream (time, post, kind, referrer _host_, user agent, visitor hash, and whether it
 was counted or why not). The newest 200,000 are kept. If the definition changes, the
 numbers can be recomputed from these events.
 
@@ -63,7 +63,7 @@ publishing, because it keeps the count across title or file renames. A post with
 - `pnpm test`: bot filter, refresh dedup, privacy of raw events, rejected unknown
   ids, baselines, and display thresholds.
 - After one week, compare the per-post counts with Vercel Web Analytics **page
-  views** for the same paths and dates. Expect this blog's number to be *lower*:
+  views** for the same paths and dates. Expect this blog's number to be _lower_:
   it drops bots, sub-5-second visits and refreshes. A gap of roughly 0.5–0.9× is
   normal. Higher than Vercel, or more than 3× lower, means something is wrong.
 - Raw events: in the Upstash console, `XREVRANGE m:events + - COUNT 50` shows the

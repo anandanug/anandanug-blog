@@ -1,11 +1,4 @@
-import {
-  clientIp,
-  DEDUP_SECONDS,
-  isBot,
-  visitorHash,
-  type Kind,
-  type Store
-} from './metrics.js'
+import { clientIp, DEDUP_SECONDS, isBot, visitorHash, type Kind, type Store } from './metrics.js'
 import { POST_IDS } from './post-ids.js'
 
 export interface HandlerEnv {
@@ -16,7 +9,8 @@ export interface HandlerEnv {
   allowedHosts?: RegExp
 }
 
-const DEFAULT_HOSTS = /^(anandanugg\.com|www\.anandanugg\.com|[a-z0-9-]+\.vercel\.app|localhost|127\.0\.0\.1)$/
+const DEFAULT_HOSTS =
+  /^(anandanugg\.com|www\.anandanugg\.com|[a-z0-9-]+\.vercel\.app|localhost|127\.0\.0\.1)$/
 const KINDS: Kind[] = ['view', 'read']
 const known = new Set<string>(POST_IDS)
 

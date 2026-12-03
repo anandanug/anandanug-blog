@@ -24,18 +24,18 @@ The reader metrics on each post come from a Vercel function. To see them in `pnp
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Dev server on http://localhost:4321 |
-| `pnpm dev:api` | Local stand-in for the metrics function on port 4399 |
-| `pnpm build` | Regenerate post ids, then build the static site into `dist/` |
-| `pnpm preview` | Serve `dist/` |
-| `pnpm lint` / `pnpm format:check` | ESLint / Prettier (both enforced in CI) |
-| `pnpm test` | Unit tests (`tests/*.test.ts`) |
-| `pnpm test:seo` | Checks on the built site (run after `pnpm build`) |
-| `pnpm gen:post-ids` | Regenerate `api/_lib/post-ids.ts` only |
+| Command                           | What it does                                                 |
+| --------------------------------- | ------------------------------------------------------------ |
+| `pnpm dev`                        | Dev server on http://localhost:4321                          |
+| `pnpm dev:api`                    | Local stand-in for the metrics function on port 4399         |
+| `pnpm build`                      | Regenerate post ids, then build the static site into `dist/` |
+| `pnpm preview`                    | Serve `dist/`                                                |
+| `pnpm lint` / `pnpm format:check` | ESLint / Prettier (both enforced in CI)                      |
+| `pnpm test`                       | Unit tests (`tests/*.test.ts`)                               |
+| `pnpm test:seo`                   | Checks on the built site (run after `pnpm build`)            |
+| `pnpm gen:post-ids`               | Regenerate `api/_lib/post-ids.ts` only                       |
 
-CI (`.github/workflows/ci.yml`) runs all of the above on every push and pull request to `main`.
+CI (`.github/workflows/ci.yml`) runs format check, lint, tests, type check, build and SEO checks on every push and pull request to `main`.
 
 ## Deployment
 

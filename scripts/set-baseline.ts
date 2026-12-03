@@ -12,7 +12,9 @@ const n = Number(views)
 const env = resolveEnv()
 
 if (!id || !POST_IDS.includes(id) || !Number.isInteger(n) || n < 0 || !source) {
-  console.error('Usage: set-baseline.ts <viewId> <views> "<source>"\nKnown ids:\n  ' + POST_IDS.join('\n  '))
+  console.error(
+    'Usage: set-baseline.ts <viewId> <views> "<source>"\nKnown ids:\n  ' + POST_IDS.join('\n  ')
+  )
   process.exit(1)
 }
 if (!process.env.KV_REST_API_URL && !process.env.UPSTASH_REDIS_REST_URL) {

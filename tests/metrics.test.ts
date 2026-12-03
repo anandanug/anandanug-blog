@@ -53,7 +53,11 @@ test('bots, link previews and prefetches are logged but never counted', async ()
   ]
   for (const ua of bots) await post(env, { id: ID, kind: 'view' }, { 'user-agent': ua })
   for (let i = 0; i < 3; i++) {
-    await post(env, { id: ID, kind: 'view' }, { 'sec-purpose': 'prefetch', 'x-real-ip': `10.0.0.${i}` })
+    await post(
+      env,
+      { id: ID, kind: 'view' },
+      { 'sec-purpose': 'prefetch', 'x-real-ip': `10.0.0.${i}` }
+    )
   }
   const s = await stats(env)
   assert.equal(s.views, 0)
@@ -66,7 +70,9 @@ test('a refresh within 30 minutes is not counted twice; after 30 minutes it is',
   const { env, advance } = setup()
   assert.deepEqual(await (await post(env, { id: ID, kind: 'view' })).json(), { reason: 'counted' })
   advance(5)
-  assert.deepEqual(await (await post(env, { id: ID, kind: 'view' })).json(), { reason: 'duplicate' })
+  assert.deepEqual(await (await post(env, { id: ID, kind: 'view' })).json(), {
+    reason: 'duplicate'
+  })
   advance(26)
   await post(env, { id: ID, kind: 'view' })
   assert.equal((await stats(env)).views, 2)
@@ -150,7 +156,11 @@ test('display: small numbers are hidden, large ones shown compactly', () => {
     }
   ])
   assert.deepEqual(statLines({ views: 1240, countedViews: 200, reads: 136, total: 4520 }), [
-    { value: '1,2\u00a0rb', label: 'Kali tulisan ini dibaca', inline: 'Udah dibaca 1,2\u00a0rb kali' },
+    {
+      value: '1,2\u00a0rb',
+      label: 'Kali tulisan ini dibaca',
+      inline: 'Udah dibaca 1,2\u00a0rb kali'
+    },
     { value: '68%', label: 'Yang buka, baca sampai kelar', inline: '68% baca sampai kelar' },
     {
       value: '4,5\u00a0rb',

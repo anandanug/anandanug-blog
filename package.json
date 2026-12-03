@@ -33,7 +33,7 @@
     "canvaskit-wasm": "^0.40.0",
     "feed": "^6.0.0",
     "katex": "^0.16.27",
-    "markdown-it": "^14.3.3",
+    "markdown-it": "^15.0.3",
     "mdast-util-to-string": "^4.0.0",
     "node-html-parser": "^9.0.10",
     "reading-time": "^1.5.0",
@@ -46,7 +46,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
-    "@types/markdown-it": "^14.1.2",
     "@types/sanitize-html": "^2.16.0",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.9",

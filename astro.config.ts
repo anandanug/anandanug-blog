@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config'
+import { unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import playformInline from '@playform/inline'
@@ -33,15 +34,17 @@ export default defineConfig({
       theme: 'css-variables',
       wrap: false
     },
-    remarkPlugins: [
-      remarkMath,
-      remarkDirective,
-      remarkMarginNote,
-      remarkEmbeddedMedia,
-      remarkReadingTime,
-      remarkTOC
-    ],
-    rehypePlugins: [rehypeKatex, rehypeCleanup, rehypeImageProcessor, rehypeCopyCode]
+    processor: unified({
+      remarkPlugins: [
+        remarkMath,
+        remarkDirective,
+        remarkMarginNote,
+        remarkEmbeddedMedia,
+        remarkReadingTime,
+        remarkTOC
+      ],
+      rehypePlugins: [rehypeKatex, rehypeCleanup, rehypeImageProcessor, rehypeCopyCode]
+    })
   },
   integrations: [
     playformInline({

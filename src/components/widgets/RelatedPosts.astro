@@ -50,7 +50,7 @@ const relatedPosts = scoredPosts
   relatedPosts.length > 0 && (
     <section class="related-section">
       <div class="related-header">
-        <span class="related-title">Artikel Terkait</span>
+        <h2 class="related-title">Artikel Terkait</h2>
         <div class="related-line" aria-hidden="true" />
       </div>
 
@@ -65,7 +65,7 @@ const relatedPosts = scoredPosts
                 {displayTag && <span class="card-tag">{displayTag}</span>}
                 <span class="card-arrow" aria-hidden="true" set:text="→" />
               </div>
-              <h4 class="card-title">{post.data.title}</h4>
+              <h3 class="card-title">{post.data.title}</h3>
               <div class="card-footer">
                 <span class="card-date font-features">
                   <FormattedDate date={post.data.pubDate} context="list" />
@@ -93,7 +93,11 @@ const relatedPosts = scoredPosts
     margin-bottom: 1.5rem;
   }
 
+  /* An h2 for the document outline, styled like the inline label it replaced:
+     cancel the margin and line-height that `.prose h2` gives headings. */
   .related-title {
+    margin: 0;
+    line-height: inherit;
     font-size: var(--font-size-s);
     font-weight: var(--font-weight-bold);
     color: var(--text-tertiary);

@@ -36,6 +36,6 @@ export const themeConfig: ThemeConfig = {
     toc: true, // Show table of contents (when there is enough page width)
     imageViewer: true, // Enable image viewer
     copyCode: true, // Enable copy button in code blocks
-    linkCard: false // Enable link card
+    linkCard: false // Link cards need a /api/proxy endpoint, which this static Vercel build does not have
   }
 }

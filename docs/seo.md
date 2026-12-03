@@ -65,5 +65,4 @@ Permintaan pencarian berbahasa Indonesia untuk Experiment 001/002 tipis; nilai p
 
 - `/about` dan `/about/` sama-sama 200. Canonical sudah menunjuk ke versi `/`, jadi aman. `trailingSlash` di Vercel tidak dipakai karena akan me-redirect `/api/view`.
 - `http://anandanugg.com/` butuh 2 redirect (308) untuk sampai ke `https://www.`. Masih wajar; bisa dirapikan di Vercel → Domains.
-- `netlify.toml` masih ada padahal deploy di Vercel. Tidak dipakai, tapi menyesatkan.
 - PageSpeed (mobile, post Adam Smith, versi live sebelum perubahan ini): Performance 100, SEO 100, LCP 0,9 s, CLS 0. Accessibility 90 karena kontras warna dan urutan heading; gambar tanpa `width`/`height`.

@@ -19,7 +19,7 @@ const {
   jsonLd
 } = Astro.props as BaseHeadProps
 // Absolute URLs on the canonical origin, never the request host.
-const imageUrl = new URL(ogImage || '/og/chiri-og.png', Astro.site)
+const imageUrl = new URL(ogImage || '/og/default-og.png', Astro.site)
 // Open Graph wants language_TERRITORY: 'id' -> 'id_ID', 'en-US' -> 'en_US'
 const lang = themeConfig.site.language
 const ogLocale = lang.includes('-') ? lang.replace('-', '_') : `${lang}_${lang.toUpperCase()}`

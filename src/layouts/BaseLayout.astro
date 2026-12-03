@@ -1,6 +1,7 @@
 ---
 import { themeConfig } from '@/config'
 import { ClientRouter } from 'astro:transitions'
+import Analytics from '@vercel/analytics/astro'
 import ThemeManager from '@/components/ui/ThemeManager.astro'
 import FaviconThemeSwitcher from '@/components/ui/FaviconThemeSwitcher.astro'
 import TransitionWrapper from '@/components/layout/TransitionWrapper.astro'
@@ -22,6 +23,8 @@ const finalWidth = shouldUseCustomWidth ? `${widthValue}rem` : '25rem'
     <ThemeManager />
     {fadeAnimation && <ClientRouter />}
     <slot name="head" />
+    <!-- Vercel Web Analytics: independent check for the reader metrics (docs/metrics.md) -->
+    <Analytics />
   </head>
   <body
     data-centered={themeConfig.general.centeredLayout}

@@ -15,6 +15,10 @@ import remarkMarginNote from './src/plugins/remark-margin-note.mjs'
 import { themeConfig } from './src/config'
 import { imageConfig } from './src/utils/image-config'
 import path from 'path'
+import { postLastModified } from './src/utils/post-dates'
+
+const lastModified = postLastModified()
+const newestPost = new Date(Math.max(0, ...[...lastModified.values()].map((d) => d.getTime())))
 // import netlify from '@astrojs/netlify'
 
 export default defineConfig({
@@ -39,7 +43,16 @@ export default defineConfig({
       Exclude: [(file) => file.toLowerCase().includes('katex')]
     }),
     mdx(),
-    sitemap()
+    sitemap({
+      // Posts get their own date; post lists change whenever the newest post does.
+      // Other pages (about, project) get no lastmod rather than a made-up one.
+      serialize(item) {
+        const slug = new URL(item.url).pathname.replace(/^\/|\/$/g, '')
+        const isList = ['', 'archive', 'articles'].includes(slug)
+        const date = lastModified.get(slug) ?? (isList && lastModified.size ? newestPost : undefined)
+        return date ? { ...item, lastmod: date.toISOString() } : item
+      }
+    })
   ],
   vite: {
     // Dev only: the metrics function (api/view.ts) runs on Vercel in production

@@ -1,6 +1,8 @@
 ---
 title: 'Experiment 002: Kalau Reviewer Bisa Ngecek 20% Output AI, Mana yang Harus Dicek Duluan?'
 viewId: experiment-002-kalau-reviewer-bisa-ngecek-20-persen-output-ai
+seoTitle: 'Human in the Loop: Cek 20% yang Mana?'
+description: 'Human in the loop dengan budget review 20%: output AI mana yang dicek duluan? Gue bandingin sampling acak vs berbasis risiko, plus cara bangun eval set.'
 pubDate: '2026-12-02'
 tags:
   - AI

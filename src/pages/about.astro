@@ -11,11 +11,12 @@ const { Content } = aboutEntry ? await render(aboutEntry) : { Content: null }
 
 <IndexLayout
   title={`About Me · ${themeConfig.site.title}`}
-  description={themeConfig.site.description}
+  description="Tentang Ananda A. Ramadhan: consultant yang kadang jadi engineer, nulis soal AI, startup, dan ekonomi dari eksperimen dan bacaan sendiri."
 >
   {
     Content ? (
       <div class="about-content prose">
+        <h1 class="sr-only">Tentang Ananda A. Ramadhan</h1>
         <Content />
         <Certifications />
       </div>

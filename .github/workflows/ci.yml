@@ -68,6 +68,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: SEO checks on built site
+        run: pnpm test:seo
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v6
         with:

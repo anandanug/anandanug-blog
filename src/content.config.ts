@@ -11,7 +11,13 @@ const posts = defineCollection({
       // Stable id for reader metrics. Never change it after publishing, even if the title or file is renamed.
       viewId: z.string().regex(/^[a-z0-9-]+$/).optional(),
       // Transform string to Date object
+      // Search-result snippet and og:description. Aim for 120–160 characters (checked by tests/seo.test.ts).
+      description: z.string().optional(),
+      // Shorter <title> for search results when `title` (the on-page heading) is long. ≤ 39 chars keeps the site suffix.
+      seoTitle: z.string().optional(),
       pubDate: z.coerce.date(),
+      // Set when a published post is meaningfully revised; feeds sitemap <lastmod> and dateModified.
+      updatedDate: z.coerce.date().optional(),
       image: z.string().optional(),
       tags: z
         .preprocess((val) => {

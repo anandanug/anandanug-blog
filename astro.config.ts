@@ -33,7 +33,14 @@ export default defineConfig({
       theme: 'css-variables',
       wrap: false
     },
-    remarkPlugins: [remarkMath, remarkDirective, remarkMarginNote, remarkEmbeddedMedia, remarkReadingTime, remarkTOC],
+    remarkPlugins: [
+      remarkMath,
+      remarkDirective,
+      remarkMarginNote,
+      remarkEmbeddedMedia,
+      remarkReadingTime,
+      remarkTOC
+    ],
     rehypePlugins: [rehypeKatex, rehypeCleanup, rehypeImageProcessor, rehypeCopyCode]
   },
   integrations: [
@@ -47,7 +54,8 @@ export default defineConfig({
       serialize(item) {
         const slug = new URL(item.url).pathname.replace(/^\/|\/$/g, '')
         const isList = ['', 'archive', 'articles'].includes(slug)
-        const date = lastModified.get(slug) ?? (isList && lastModified.size ? newestPost : undefined)
+        const date =
+          lastModified.get(slug) ?? (isList && lastModified.size ? newestPost : undefined)
         return date ? { ...item, lastmod: date.toISOString() } : item
       }
     })

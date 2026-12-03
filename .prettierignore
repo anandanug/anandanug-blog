@@ -38,3 +38,7 @@ coverage/
 *.mp3
 *.wav
 *.pdf
+
+# Vendored and generated files
+public/katex.min.css
+api/_lib/post-ids.ts

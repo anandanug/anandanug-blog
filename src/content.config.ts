@@ -9,7 +9,10 @@ const posts = defineCollection({
     z.object({
       title: z.string(),
       // Stable id for reader metrics. Never change it after publishing, even if the title or file is renamed.
-      viewId: z.string().regex(/^[a-z0-9-]+$/).optional(),
+      viewId: z
+        .string()
+        .regex(/^[a-z0-9-]+$/)
+        .optional(),
       // Transform string to Date object
       // Search-result snippet and og:description. Aim for 120–160 characters (checked by tests/seo.test.ts).
       description: z.string().optional(),

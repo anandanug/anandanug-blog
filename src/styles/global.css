@@ -190,7 +190,9 @@ html.dark .more-link:visited {
 #all-posts-link .arrow {
   display: inline-block;
   color: var(--text-secondary);
-  transition: transform 0.2s ease-out, color 0.15s ease-out;
+  transition:
+    transform 0.2s ease-out,
+    color 0.15s ease-out;
 }
 
 .more-link:hover .more-label,

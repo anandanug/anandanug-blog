@@ -59,11 +59,7 @@ export function isBot(headers: Headers): boolean {
 }
 
 export function clientIp(headers: Headers): string {
-  return (
-    headers.get('x-real-ip') ??
-    headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    ''
-  )
+  return headers.get('x-real-ip') ?? headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? ''
 }
 
 export function utcDay(now: Date): string {

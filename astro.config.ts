@@ -68,6 +68,15 @@ export default defineConfig({
     })
   ],
   vite: {
+    build: {
+      // Emit component <script>s as files instead of inlining them. When the
+      // last module script on a page is inline, ClientRouter appends
+      // <script type="module" src="data:application/javascript,"> after each
+      // client-side navigation so it can wait for it, and the CSP
+      // (script-src without data:) blocks that. Other assets keep Vite's
+      // default limit.
+      assetsInlineLimit: (file) => (file.endsWith('.js') ? false : undefined)
+    },
     // Dev only: the metrics function (api/view.ts) runs on Vercel in production
     // and via `pnpm dev:api` locally.
     server: {

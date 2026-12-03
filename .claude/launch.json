@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "blog-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "pnpm@9", "dev"],
+      "port": 4321
+    },
+    {
+      "name": "blog-api-seeded",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["tsx", "scripts/dev-api.ts"],
+      "env": {
+        "SEED": "1"
+      },
+      "port": 4399
+    }
+  ]
+}

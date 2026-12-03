@@ -37,7 +37,9 @@ interface Page {
   isPost: boolean
 }
 
-const postSlugs = new Set(
+// viewId is fixed per post while the URL slug comes from the file name, so the two can
+// differ (e.g. after a rename). Identify post pages by the viewId they render instead.
+const postViewIds = new Set(
   readdirSync(POSTS_DIR)
     .filter((f) => /\.mdx?$/.test(f) && !f.startsWith('_'))
     .map((f) => {
@@ -52,8 +54,9 @@ const pages: Page[] = htmlFiles(DIST)
   .map((file) => {
     const rel = path.relative(DIST, file).replace(/index\.html$/, '')
     const url = `${ORIGIN}/${rel}`
-    const slug = rel.replace(/\/$/, '')
-    return { file, url, root: parse(readFileSync(file, 'utf8')), isPost: postSlugs.has(slug) }
+    const root = parse(readFileSync(file, 'utf8'))
+    const viewId = root.querySelector('[data-view-id]')?.getAttribute('data-view-id')
+    return { file, url, root, isPost: viewId !== undefined && postViewIds.has(viewId) }
   })
 
 const sitemap = sitemapUrls()
@@ -65,7 +68,7 @@ test('finds the posts', () => {
   assert.ok(pages.filter((p) => p.isPost).length >= 1)
   assert.equal(
     pages.filter((p) => p.isPost).length,
-    postSlugs.size,
+    postViewIds.size,
     'every published post has a page'
   )
 })

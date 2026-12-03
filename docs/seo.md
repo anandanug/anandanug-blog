@@ -34,7 +34,7 @@ Tanpa `description`, situs memakai potongan paragraf pertama. Tesnya tetap menge
 5. **Isi `sameAs`** di `src/config.ts` dengan URL profil publikmu (GitHub, LinkedIn, X). Ini menghubungkan author di JSON-LD dengan identitasmu.
 6. **Backlink pertama.** Situs baru tanpa link masuk sering lama tidak di-crawl. Yang realistis:
    - URL blog di bio/profil GitHub dan LinkedIn (featured section)
-   - bagikan post Experiment 001/002 di komunitas AI/engineering berbahasa Indonesia, atau thread LinkedIn yang menautkan post
+   - bagikan post Confidence Score 98 dan Reviewer 20% di komunitas AI/engineering berbahasa Indonesia, atau thread LinkedIn yang menautkan post
    - post Paul Graham: belum ada rangkuman berbahasa Indonesia untuk esai itu, jadi layak dibagikan di komunitas startup lokal
 7. **Log Googlebot:** Vercel dashboard → project → Logs, filter user agent `Googlebot`. Kalau 1–2 minggu setelah submit tidak ada hit, masalahnya penemuan (link), bukan tag.
 
@@ -52,14 +52,14 @@ Tanpa `description`, situs memakai potongan paragraf pertama. Tesnya tetap menge
 
 Sumber: autocomplete Google (hl=id, gl=id), 3 Des 2026. Ini bukti bahwa orang mencarinya, bukan volume. Konfirmasi lewat GSC Performance atau Google Trends (ID).
 
-| Post           | Kueri utama                           | Kueri sekunder                                                                 |
-| -------------- | ------------------------------------- | ------------------------------------------------------------------------------ |
-| Paul Graham    | cara jadi miliarder                   | cara jadi miliarder sebelum usia 30, how to earn a billion dollars paul graham |
-| Experiment 001 | confidence score llm                  | ai untuk customer service, halusinasi ai                                       |
-| Experiment 002 | human in the loop                     | evaluasi output ai, risk based sampling                                        |
-| Adam Smith     | gaji tidak sebanding dengan pekerjaan | the wealth of nations, value creation adalah                                   |
+| Post                | Kueri utama                           | Kueri sekunder                                                                 |
+| ------------------- | ------------------------------------- | ------------------------------------------------------------------------------ |
+| Paul Graham         | cara jadi miliarder                   | cara jadi miliarder sebelum usia 30, how to earn a billion dollars paul graham |
+| Confidence Score 98 | confidence score llm                  | ai untuk customer service, halusinasi ai                                       |
+| Reviewer 20%        | human in the loop                     | evaluasi output ai, risk based sampling                                        |
+| Adam Smith          | gaji tidak sebanding dengan pekerjaan | the wealth of nations, value creation adalah                                   |
 
-Permintaan pencarian berbahasa Indonesia untuk Experiment 001/002 tipis; nilai post itu lebih banyak dari long tail dan dibagikan.
+Permintaan pencarian berbahasa Indonesia untuk post Confidence Score 98 dan Reviewer 20% tipis; nilai post itu lebih banyak dari long tail dan dibagikan.
 
 ## Temuan yang belum diubah
 

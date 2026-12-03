@@ -19,10 +19,8 @@ import { postLastModified } from './src/utils/post-dates'
 
 const lastModified = postLastModified()
 const newestPost = new Date(Math.max(0, ...[...lastModified.values()].map((d) => d.getTime())))
-// import netlify from '@astrojs/netlify'
 
 export default defineConfig({
-//   adapter: netlify(), // Set adapter for deployment, or set `linkCard` to `false` in `src/config.ts`
   site: themeConfig.site.website,
   image: {
     service: {

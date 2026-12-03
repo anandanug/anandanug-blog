@@ -1,5 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/experiment-001-confidence-score-98-tapi-ai-nya-salah",
+      "destination": "/confidence-score-98-tapi-ai-nya-salah/",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiment-001-confidence-score-98-tapi-ai-nya-salah/",
+      "destination": "/confidence-score-98-tapi-ai-nya-salah/",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiment-002-kalau-reviewer-bisa-ngecek-20-persen-output-ai",
+      "destination": "/kalau-reviewer-bisa-ngecek-20-persen-output-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiment-002-kalau-reviewer-bisa-ngecek-20-persen-output-ai/",
+      "destination": "/kalau-reviewer-bisa-ngecek-20-persen-output-ai/",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

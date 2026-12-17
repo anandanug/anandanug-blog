@@ -58,8 +58,19 @@ Sumber: autocomplete Google (hl=id, gl=id), 3 Des 2026. Ini bukti bahwa orang me
 | Confidence Score 98 | confidence score llm                  | ai untuk customer service, halusinasi ai                                       |
 | Reviewer 20%        | human in the loop                     | evaluasi output ai, risk based sampling                                        |
 | Adam Smith          | gaji tidak sebanding dengan pekerjaan | the wealth of nations, value creation adalah                                   |
+| 360 Degree Leader   | pelajaran dari the 360 degree leader  | implementasi the 360 degree leader, the 360 degree leader summary              |
 
 Permintaan pencarian berbahasa Indonesia untuk post Confidence Score 98 dan Reviewer 20% tipis; nilai post itu lebih banyak dari long tail dan dibagikan.
+
+Post 360 Degree Leader (17 Des 2026): kedua kueri utamanya tidak memunculkan saran autocomplete (hl=id, gl=id). Saran yang muncul hanya versi Inggris (summary, review, pdf). Pilihan seoTitle masih tebakan sampai ada data GSC.
+
+## Log perubahan seoTitle
+
+Bandingkan CTR di GSC → Performance (filter URL) 4 minggu setelah tanggal perubahan.
+
+| Tanggal    | Post              | Title lama                                                                                        | seoTitle baru                        | CTR awal                      | Cek lagi   |
+| ---------- | ----------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------ | ----------------------------- | ---------- |
+| 2026-12-17 | 360 Degree Leader | Gue Berhenti Nunggu Ditunjuk, dan Mulai Baca The 360 Degree Leader (66 kar., tidak pernah tayang) | Pelajaran dari The 360 Degree Leader | – (post baru, belum ada data) | 2027-01-14 |
 
 ## Temuan yang belum diubah
 

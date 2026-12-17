@@ -3,5 +3,6 @@ export const POST_IDS: readonly string[] = [
   "cara-jadi-miliarder-tanpa-curang-versi-paul-graham",
   "experiment-001-confidence-score-98-tapi-ai-nya-salah",
   "experiment-002-kalau-reviewer-bisa-ngecek-20-persen-output-ai",
+  "gue-berhenti-nunggu-ditunjuk-dan-mulai-baca-the-360-degree-leader",
   "yang-gue-pelajari-dari-adam-smith-soal-gaji"
 ]

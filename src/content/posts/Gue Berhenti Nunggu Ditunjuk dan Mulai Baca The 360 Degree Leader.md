@@ -9,11 +9,11 @@ tags:
   - Leadership
 ---
 
+![](./_assets/360-leader-nunggu-ditunjuk.jpg)
+
 Gue bukan tipe orang yang angkat tangan duluan pas ada posisi atau jabatan kosong. Dulu itu gak masalah, karena selalu ada yang nunjuk gue. Entah kenapa, ujungnya selalu gue lagi gue lagi. Gak pernah nyalonin diri, gak pernah minta juga. Kayak yaa.. udah jalan aja gitu.
 
 Sekarang situasinya beda. Makin banyak orang yang terbuka ngejar posisi, dan itu sah-sah aja. Masalahnya ada di gue, yang masih di kebiasaan lama. Ada peran kosong, gue diem nunggu.
-
-![Empat orang angkat tangan, satu orang di tengah diam menunggu](./_assets/360-leader-nunggu-ditunjuk.jpg)
 
 Gue pernah ada di satu momen kayak gini. Gue udah ikut ngerjain sesuatu dari awal, ikut tegang nunggu hasilnya, dan ikut lega pas hasilnya bagus. Pas tiba waktunya nentuin siapa yang pegang peran berikutnya, ternyata bukan gue. Jujur, gue sedih waktu itu.
 
